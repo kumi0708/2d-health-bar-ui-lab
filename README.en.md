@@ -374,6 +374,10 @@ python3 tools/make-media.py
 
 (`make-media.py` needs Google Chrome and Pillow, with the server above running on port 8765.)
 
+## Write-up
+
+A Japanese article summarizing the techniques: [note/article.md](note/article.md)
+
 ## Credits and license
 
 - Techniques and parameters: [SpriteCook blog — 9 health bar tricks for a 2D game](https://www.spritecook.ai/blog/health-bar-ui-damage-trail-low-hp-warning)

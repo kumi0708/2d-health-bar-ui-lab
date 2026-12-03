@@ -373,6 +373,10 @@ python3 tools/make-media.py
 
 （`make-media.py` は Google Chrome と Pillow が必要で、上のサーバーが 8765 番で動いている前提です）
 
+## 解説記事
+
+このリポジトリの技術をまとめた記事の原稿: [note/article.md](note/article.md)
+
 ## クレジット・ライセンス
 
 - 手法とパラメータ: [SpriteCook blog — 9 health bar tricks for a 2D game](https://www.spritecook.ai/blog/health-bar-ui-damage-trail-low-hp-warning)
