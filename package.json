@@ -1,0 +1,13 @@
+{
+  "name": "2d-health-bar-ui-lab",
+  "private": true,
+  "type": "module",
+  "description": "2D health bar playground: damage trail, heal trail, shake & flash, color by health, low HP warning, last sliver.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node tools/serve.mjs 8765",
+    "charts": "node tools/make-charts.mjs && node tools/make-charts.mjs en",
+    "media": "python3 tools/make-media.py"
+  },
+  "license": "MIT"
+}

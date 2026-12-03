@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HPバー UI ラボ — Health Bar UI Lab</title>
+  <meta name="description" content="Damage trail, heal trail, shake & flash, color by health, low HP warning and the last-sliver trick — a 2D health bar playground.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">♥</span>
+      <div>
+        <h1 data-i18n="title">HPバー UI ラボ</h1>
+        <p class="sub" data-i18n="subtitle"></p>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="seg">
+        <button id="lang-ja">日本語</button><button id="lang-en">English</button>
+      </div>
+      <a class="gh" href="https://github.com/kumi0708/2d-health-bar-ui-lab" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-wrap">
+      <canvas id="stage" aria-label="health bar demo"></canvas>
+      <p class="keys" data-i18n="keys"></p>
+      <canvas id="graph" aria-label="timeline graph"></canvas>
+    </section>
+
+    <aside class="panel">
+      <div class="levels" id="levels"></div>
+
+      <div class="card info">
+        <h2 id="lv-title"></h2>
+        <p id="lv-desc"></p>
+        <pre id="lv-code"></pre>
+      </div>
+
+      <div class="actions">
+        <button id="btn-attack" class="big red">⚔ <span data-i18n="attack"></span></button>
+        <button id="btn-heal" class="big green">🧪 <span data-i18n="heal"></span></button>
+        <button id="btn-demo" class="big">▶ <span data-i18n="demo"></span></button>
+        <button id="btn-reset" class="big">↺ <span data-i18n="reset"></span></button>
+      </div>
+
+      <div class="amounts">
+        <label><span data-i18n="damage"></span>
+          <select id="dmg"><option>10</option><option selected>30</option><option>50</option><option>99</option></select>
+        </label>
+        <label><span data-i18n="healAmt"></span>
+          <select id="healamt"><option>20</option><option selected>60</option><option>100</option></select>
+        </label>
+      </div>
+
+      <div class="toggles">
+        <button id="btn-slow" data-i18n="slow"></button>
+        <button id="btn-pause" data-i18n="pause"></button>
+        <button id="btn-step" data-i18n="step"></button>
+        <button id="btn-layers" data-i18n="layers"></button>
+        <button id="btn-sound" data-i18n="sound"></button>
+      </div>
+
+      <details class="card" open>
+        <summary data-i18n="features"></summary>
+        <div id="features" class="features"></div>
+      </details>
+
+      <details class="card" open>
+        <summary data-i18n="state"></summary>
+        <dl id="readout" class="readout"></dl>
+      </details>
+    </aside>
+  </main>
+
+  <footer>
+    Inspired by <a href="https://www.spritecook.ai/blog/health-bar-ui-damage-trail-low-hp-warning" target="_blank" rel="noopener">“9 health bar tricks for a 2D game” (SpriteCook blog)</a> · All art is drawn in code (Canvas 2D) · MIT License
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
