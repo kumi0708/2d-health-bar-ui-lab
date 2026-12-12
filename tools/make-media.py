@@ -11,6 +11,7 @@ import base64
 import html
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -22,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "images"
 OUT.mkdir(parents=True, exist_ok=True)
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-BASE = "http://localhost:8765/tools/capture.html?"
+BASE = f"http://localhost:{os.environ.get('HB_PORT', '8765')}/tools/capture.html?"
 
 
 def capture(query):

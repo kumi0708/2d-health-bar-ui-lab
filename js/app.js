@@ -262,7 +262,7 @@ export class App {
     this.fx.draw(ctx, 'hud');
     ctx.restore();
 
-    this.renderBadge(ctx);
+    if (!this.hideBadge) this.renderBadge(ctx);
     if (this.deathT > 0) this.renderDeath(ctx);
     ctx.restore();
   }
