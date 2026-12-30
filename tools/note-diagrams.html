@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- note 記事用の図解。?d=lengths|substep|pitfalls で切り替える（1000px 幅で撮影） -->
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1000px; background: #140d20; color: #eee3f7; font: 20px "Hiragino Sans", sans-serif; padding: 34px 40px }
+  section { display: none } h1 { font-size: 28px; margin-bottom: 24px }
+  .row { display: grid; grid-template-columns: 250px 1fr; gap: 20px; align-items: center; margin: 16px 0 }
+  .bar { position: relative; height: 40px; border-radius: 20px; background: #2b1d36; border: 3px solid #d9a24a; overflow: hidden }
+  .bar i { position: absolute; inset: 0 auto 0 0 }
+  .m { color: #bba9cd; font-size: 17px } code { color: #ffd98c; font: 700 20px Menlo, monospace }
+  .steps { display: flex; height: 46px; gap: 4px } .steps b { background: #5fb4ff; color: #0d1420; border-radius: 6px; display: grid; place-items: center; font-size: 14px; white-space: nowrap }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px } .ng { color: #ff7a80 } .ok { color: #7fe07f }
+  .two p { font-size: 18px; margin-bottom: 8px } .g { height: 40px; border-radius: 8px } h2 { font-size: 21px; grid-column: 1/-1; margin-top: 8px }
+</style>
+<section id="lengths"><h1>バーの見た目は「3つの長さ」で決まる</h1>
+  <h2>被弾した直後（HP 100 → 70）</h2>
+  <div class="row"><div><code>fill</code> = 0.70</div><div class="bar"><i style="width:70%;background:#e4343c"></i></div></div>
+  <div class="row"><div><code>trail</code> = 1.00</div><div class="bar"><i style="width:100%;background:#ffecba"></i></div></div>
+  <div class="row"><div>重ねた結果</div><div class="bar"><i style="width:100%;background:#ffecba"></i><i style="width:70%;background:#e4343c"></i></div></div>
+  <h2 style="margin-top:30px">回復した直後（HP 30 → 90）</h2>
+  <div class="row"><div><code>fill</code> = 0.30</div><div class="bar"><i style="width:30%;background:#e4343c"></i></div></div>
+  <div class="row"><div><code>heal_to</code> = 0.90</div><div class="bar"><i style="width:90%;background:#fff"></i></div></div>
+  <div class="row"><div>重ねた結果</div><div class="bar"><i style="width:90%;background:#fff"></i><i style="width:30%;background:#e4343c"></i></div></div>
+</section>
+<section id="substep"><h1>1フレームを 1/120 秒以下に分割して進める</h1>
+  <div class="row"><div>144Hz<div class="m">6.9ms → 1回</div></div><div class="steps"><b style="width:13.9%">6.9</b></div></div>
+  <div class="row"><div>60Hz<div class="m">16.7ms → 2回</div></div><div class="steps"><b style="width:16.7%">8.3</b><b style="width:16.7%">8.3</b></div></div>
+  <div class="row"><div>処理落ち（20fps）<div class="m">50ms → 6回</div></div><div class="steps"><b style="width:16.7%">8.3</b><b style="width:16.7%">8.3</b><b style="width:16.7%">8.3</b><b style="width:16.7%">8.3</b><b style="width:16.7%">8.3</b><b style="width:16.7%">8.3</b></div></div>
+  <p class="m">青いブロック1個 = advance(dt) の1回分（数字は ms）。刻みが細かいので、どの環境でも同じタイミングになる</p>
+</section>
+<section id="pitfalls"><h1>見た目でわかるハマりどころ</h1><div class="two">
+  <h2>緑 → 赤のブレンド</h2>
+  <div><p class="ng">✕ 直接混ぜると途中が茶色</p><div class="g" style="background:linear-gradient(90deg,#54c454,#e4343c)"></div></div>
+  <div><p class="ok">○ 黄色を経由する</p><div class="g" style="background:linear-gradient(90deg,#54c454,#f2b834,#e4343c)"></div></div>
+  <h2>被弾直後のトレイル（HP 100 → 70）</h2>
+  <div><p class="ng">✕ ドレインと併用：残像が隠れる</p><div class="bar"><i style="width:100%;background:#ffecba"></i><i style="width:97%;background:#e4343c"></i></div></div>
+  <div><p class="ok">○ フィルは即スナップ：減った分が見える</p><div class="bar"><i style="width:100%;background:#ffecba"></i><i style="width:70%;background:#e4343c"></i></div></div>
+  <h2>回復中に被弾（HP 30 → 90 の途中で −30）</h2>
+  <div><p class="ng">✕ 白チャンクが 90% のまま残る</p><div class="bar"><i style="width:90%;background:#fff"></i><i style="width:40%;background:#e4343c"></i></div></div>
+  <div><p class="ok">○ 新しい HP（60%）まで切り戻す</p><div class="bar"><i style="width:60%;background:#fff"></i><i style="width:40%;background:#e4343c"></i></div></div>
+</div></section>
+<script>document.getElementById(new URLSearchParams(location.search).get('d') || 'lengths').style.display = 'block';</script>
